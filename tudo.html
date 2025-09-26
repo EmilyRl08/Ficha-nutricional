@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Anamnese Nutricional</title>
+
+    <link rel="stylesheet" href="home.css" />
+  </head>
+
+  <body>
+
+    <div class="titulo">
+   <h1>Ficha de Anamnese Nutricional</h1>
+</div>
+    <script>
+      let peso = Number.parseFloat(window.prompt("Peso atual (kg)"));
+
+      let altura = Number.parseFloat(window.prompt("Altura (cm)"));
+
+      const alturaMetros = altura / 100;
+
+      let fichaAnamneseNutricional = {
+        dadospessoais: {
+          nomecompleto: window.prompt("Nome completo"),
+
+          idade: Number.parseInt(window.prompt("Idade da pessoa")),
+
+          sexo: window.prompt("Sexo (masculino ou feminino)").toLowerCase(), // Converte para minúsculo
+
+          estadocivil: window
+            .prompt("Estado civil (solteiro ou casado ou divorciado ou viuvo)")
+            .toLowerCase(), // Converte para minúsculo
+
+          profissao: window.prompt("Profissão"),
+
+          escolaridade: window.prompt("Escolaridade"),
+
+          telefone: window.prompt("Digite seu número com DDD"),
+
+          email: window.prompt("Digite seu email"),
+
+          endereco: window.prompt("Coloque seu endereço"),
+        },
+
+        queixaprincipal: {
+          motivodaconsulta: window.prompt("Motivo da consulta"),
+
+          objetivo: window.prompt("Objetivo"),
+        },
+
+        historicodesaude: {
+          historicodedoencas: {
+            hipertensao: window.prompt("Hipertensão (sim ou não?)"),
+
+            diabetesmellitus: window.prompt("Diabetes mellitus (sim ou não?)"),
+
+            dislipidemia: window.prompt("Dislipidemia (sim ou não?)"),
+
+            doencasgastrointestinais: window.prompt(
+              "Doenças gastrointestinais (sim ou não?)"
+            ),
+
+            doencasrenais: window.prompt("Doenças renais (sim ou não?)"),
+
+            doencashepaticas: window.prompt("Doenças hepáticas (sim ou não?)"),
+
+            doencascardiacas: window.prompt("Doenças cardíacas (sim ou não?)"),
+
+            doencasrespiratorias: window.prompt(
+              "Doenças respiratórias (sim ou não?)"
+            ),
+
+            doencasautoimunes: window.prompt(
+              "Doenças autoimunes (sim ou não?)"
+            ),
+
+            alergias: window.prompt("Alergias (sim ou não?)"),
+
+            intoleranciasalimentares: window.prompt(
+              "Intolerâncias alimentares (sim ou não?)"
+            ),
+          },
+
+          cirurgias: {
+            tipo: window.prompt("Tipo de cirurgia"),
+
+            data: window.prompt("Data da cirurgia"),
+          },
+
+          usodemedicamentos: {
+            nomemedicamento: window.prompt("Nome do medicamento"),
+
+            dose: window.prompt("Dose (ex: 10mg, 5ml)"),
+
+            frequencia: window.prompt("Frequência (ex: 1x ao dia)"),
+
+            tempodeuso: Number.parseInt(window.prompt("Tempo de uso (dias)")),
+          },
+
+          usodesuplementos: {
+            tipo: window
+              .prompt("Tipo de suplemento (whey, creatina, vitamina c)")
+              .toLowerCase(), // Converte para minúsculo
+
+            doses: Number.parseInt(window.prompt("Quantidade/dose")),
+
+            frequencia: window.prompt("Frequência"),
+          },
+
+          historicofamiliar: {
+            obesidade: window.prompt(
+              "Histórico familiar de obesidade (sim ou não?)"
+            ),
+
+            diabetes: window.prompt(
+              "Histórico familiar de diabetes (sim ou não?)"
+            ),
+
+            hipertensao: window.prompt(
+              "Histórico familiar de hipertensão (sim ou não?)"
+            ),
+
+            cancer: window.prompt("Histórico familiar de câncer (sim ou não?)"),
+
+            doencascardiacas: window.prompt(
+              "Histórico familiar de doenças cardíacas (sim ou não?)"
+            ),
+          },
+        },
+
+        habitosdevida: {
+          sono: {
+            horarioquedorme: window.prompt("Horário em que dorme"),
+
+            horarioqueacorda: window.prompt("Horário em que acorda"),
+
+            qualidadedosono: window
+              .prompt("Qualidade do sono leve / regular / bom")
+              .toLowerCase(), // Converte para minúsculo
+
+            quantidadedehoras: Number.parseInt(
+              window.prompt("Quantidade de horas dormidas")
+            ),
+          },
+
+          estresse: {
+            nivel: window
+              .prompt("Nível de estresse (baixo, médio, alto)")
+              .toLowerCase(), // Converte para minúsculo
+
+            causasprincipais: window.prompt(
+              "Causas principais (trabalho, estudos, pessoal, etc.)"
+            ),
+          },
+
+          atividadefisica: {
+            tipodeexercicio: window
+              .prompt("Tipo de exercício (musculação, corrida, yoga, nenhuma)")
+              .toLowerCase(), // Converte para minúsculo
+
+            frequenciasemanal: Number.parseInt(
+              window.prompt("Frequência semanal (0 a 7) ")
+            ),
+
+            duracao: Number.parseInt(window.prompt("Duração (minutos)")),
+
+            intensidade: window.prompt("Intensidade (leve, moderado, intenso)"),
+          },
+
+          habitointestinal: {
+            frequenciaevacuatoria: Number.parseInt(
+              window.prompt("Frequência evacuatória")
+            ),
+
+            consistenciadasfezes: Number.parseInt(
+              window.prompt(
+                "Digite o tipo de fezes (1 a 7) de acordo com a Escala de Bristol"
+              )
+            ), // Armazena como número (Bristol)
+
+            sintomasassociados: window.prompt(
+              "Sintomas associados (dor, gases, sangue, muco)"
+            ),
+          },
+
+          consumodeagua: {
+            quantidade: Number.parseInt(
+              window.prompt("Quantidade aproximada de água por dia (ml)")
+            ),
+          },
+
+          consumodealcool: {
+            frequencia: window.prompt("Frequência de consumo de álcool"),
+
+            tipo: window.prompt("Tipo de bebida"),
+
+            quantidade: Number.parseInt(window.prompt("Quantidade")),
+          },
+
+          tabagismo: {
+            fumaatualmente: window.prompt("Fuma atualmente? (sim ou não)"),
+
+            fumouanteriormente: window.prompt("Já fumou antes? (sim ou não)"),
+
+            tempodeabstinencia: Number.parseInt(
+              window.prompt("Tempo de abstinência (se aplicável)")
+            ),
+          },
+        },
+
+        avaliacaoalimentar: {
+          preferenciasaversoes: {
+            alimentospreferidos: window.prompt("Alimentos preferidos"),
+
+            alimentosquenaogosta: window.prompt("Alimentos que não gosta"),
+
+            alimentosquedesconforto: window.prompt(
+              "Alimentos que causam desconforto"
+            ),
+          },
+
+          intoleranciasalergias: {
+            relatadas: window.prompt("Intolerâncias/Alergias relatadas"),
+
+            confirmadas: window.prompt(
+              "Intolerâncias/Alergias confirmadas por exame"
+            ),
+          },
+
+          rotinadalimentar: {
+            cafedamanha: {
+              horario: window.prompt("Horário do café da manhã"),
+
+              alimentos: window.prompt("Alimentos e quantidades"),
+            },
+
+            almoco: {
+              entrada: window.prompt("Entrada (salada, sopa, etc.)"),
+
+              pratoprincipal: window.prompt("Prato principal"),
+
+              acompanhamentos: window.prompt("Acompanhamentos"),
+            },
+
+            lanchedatarde: window.prompt("Lanche da tarde"),
+
+            jantar: window.prompt("Jantar"),
+
+            ceia: window.prompt("Ceia"),
+
+            petiscos: window.prompt("Petiscos ao longo do dia"),
+
+            doces: window.prompt("Consumo de doces"),
+
+            ultraprocessados: window.prompt("Consumo de ultraprocessados"),
+
+            refeicoesforadecasa: window
+              .prompt(
+                "Frequência de refeições fora de casa (lanche, fast food, self-service)"
+              )
+              .toLowerCase(), // Converte para minúsculo
+          },
+
+          metodosdepreparo: {
+            ponto: window
+              .prompt("Métodos de preparo (grelhado, cozido, frito, assado)")
+              .toLowerCase(), // Converte para minúsculo
+
+            oleos: window.prompt("Uso de óleos e gorduras (sim ou não)"),
+          },
+
+          frequenciaconsumo: {
+            frutas: window.prompt("Frutas (sim ou não)"),
+
+            verduras: window.prompt("Verduras e legumes (sim ou não)"),
+
+            cereais: window.prompt("Cereais integrais (sim ou não)"),
+
+            leguminosas: window.prompt("Leguminosas (sim ou não)"),
+
+            carnesovospeixes: window.prompt("Carnes/ovos/peixes (sim ou não)"),
+
+            laticinios: window.prompt("Laticínios (sim ou não)"),
+
+            doces: window.prompt("Doces (sim ou não)"),
+
+            refrigerantes: window.prompt(
+              "Refrigerantes/sucos industrializados (sim ou não)"
+            ),
+
+            fastfood: window.prompt("Fast food (sim ou não)"),
+          },
+        },
+
+        avaliacaoantropometrica: {
+          pesoatual: peso,
+
+          altura: altura,
+
+          imc: (peso / alturaMetros ** 2).toFixed(2),
+
+          pesohabitual: Number.parseInt(window.prompt("Peso habitual")),
+
+          pesodesejado: Number.parseInt(window.prompt("Peso desejado")),
+
+          circunferenciaabdominal: Number.parseInt(
+            window.prompt("Circunferência abdominal (cm)")
+          ),
+
+          circunferenciaquadril: Number.parseInt(
+            window.prompt("Circunferência quadril (cm)")
+          ),
+
+          circunferenciabraco: Number.parseInt(
+            window.prompt("Circunferência braço (cm)")
+          ),
+
+          dobras: Number.parseInt(window.prompt("Dobras cutâneas")),
+
+          percentualgordura: Number.parseInt(
+            window.prompt("Percentual de gordura corporal (%)")
+          ),
+
+          massamagra: Number.parseInt(window.prompt("Massa magra (%)")),
+        },
+
+        avaliacaoclinicabiouimica: {
+          pressaoarterial: window.prompt("Pressão arterial (ex: 12/8)"),
+
+          examesrecentes: {
+            colesterol: Number.parseFloat(window.prompt("Colesterol")),
+
+            glicemia: Number.parseFloat(window.prompt("Glicemia")),
+
+            triglicerideos: Number.parseFloat(window.prompt("Triglicerídeos")),
+
+            hemograma: window.prompt("Hemograma"), // Melhor como string ou deixar o Nutricionista analisar
+
+            tgo_tgp: Number.parseFloat(window.prompt("TGO/TGP")),
+
+            creatinina: Number.parseFloat(window.prompt("Creatinina")),
+
+            ureia: Number.parseFloat(window.prompt("Ureia")),
+
+            vitaminas: window.prompt("Vitaminas"), // Melhor como string
+
+            minerais: window.prompt("Minerais"), // Melhor como string
+
+            hormonios: window.prompt("Hormônios"), // Melhor como string
+
+            sistolica: Number.parseInt(window.prompt("Pressão sistólica")), // Adicionado para uso posterior
+
+            diastolica: Number.parseInt(window.prompt("Pressão diastólica")), // Adicionado para uso posterior
+          },
+        },
+
+        expectativasobjetivos: {
+          esteticos: window.prompt(
+            "Expectativas estéticas (emagrecer, definir, aumentar massa muscular)"
+          ),
+
+          clinicos: window.prompt(
+            "Expectativas clínicas (controlar colesterol, glicemia, pressão arterial, intestino, etc.)"
+          ),
+
+          qualidadevida: window.prompt(
+            "Expectativas de qualidade de vida (melhorar sono, energia, disposição)"
+          ),
+
+          esportivos: window.prompt(
+            "Expectativas esportivas (performance, recuperação, resistência)"
+          ),
+        },
+      };
+    </script>
+
+
+<div class="container-geral">
+    <div class="Formulário">
+      <script>
+        
+
+     
+
+        document.write("<h2>Dados Pessoais</h2>");
+
+        document.write(
+          "Nome: " +
+            fichaAnamneseNutricional.dadospessoais.nomecompleto +
+            "<br>"
+        );
+
+        document.write(
+          "Idade: " + fichaAnamneseNutricional.dadospessoais.idade + "<br>"
+        );
+
+        document.write(
+          "Sexo: " + fichaAnamneseNutricional.dadospessoais.sexo + "<br>"
+        );
+
+        document.write(
+          "Estado civil: " +
+            fichaAnamneseNutricional.dadospessoais.estadocivil +
+            "<br>"
+        );
+
+        document.write(
+          "Profissão: " +
+            fichaAnamneseNutricional.dadospessoais.profissao +
+            "<br>"
+        );
+
+        document.write(
+          "Escolaridade: " +
+            fichaAnamneseNutricional.dadospessoais.escolaridade +
+            "<br>"
+        );
+
+        document.write(
+          "Telefone: " +
+            fichaAnamneseNutricional.dadospessoais.telefone +
+            "<br>"
+        );
+
+        document.write(
+          "Email: " + fichaAnamneseNutricional.dadospessoais.email + "<br>"
+        );
+
+        document.write(
+          "Endereço: " +
+            fichaAnamneseNutricional.dadospessoais.endereco +
+            "<br>"
+        );
+
+        document.write("<h2>Queixa Principal</h2>");
+
+        document.write(
+          "Motivo da consulta: " +
+            fichaAnamneseNutricional.queixaprincipal.motivodaconsulta +
+            "<br>"
+        );
+
+        document.write(
+          "Objetivo: " +
+            fichaAnamneseNutricional.queixaprincipal.objetivo +
+            "<br>"
+        );
+
+        document.write("<h2>Histórico de Saúde</h2>");
+
+        // Adicione a exibição do histórico de saúde aqui se desejar, seguindo o padrão anterior.
+
+        document.write("<h2>Hábitos de Vida e Saúde</h2>");
+
+        document.write(
+          "Sono - Horário que dorme: " +
+            fichaAnamneseNutricional.habitosdevida.sono.horarioquedorme +
+            "<br>"
+        );
+
+        document.write(
+          "Sono - Horário que acorda: " +
+            fichaAnamneseNutricional.habitosdevida.sono.horarioqueacorda +
+            "<br>"
+        );
+
+        document.write(
+          "Sono - Qualidade: " +
+            fichaAnamneseNutricional.habitosdevida.sono.qualidadedosono +
+            "<br>"
+        );
+
+        document.write(
+          "Sono - Quantidade de horas: " +
+            fichaAnamneseNutricional.habitosdevida.sono.quantidadedehoras +
+            "<br><br>"
+        );
+
+        document.write(
+          "Estresse - Nível: " +
+            fichaAnamneseNutricional.habitosdevida.estresse.nivel +
+            "<br>"
+        );
+
+        document.write(
+          "Estresse - Causas principais: " +
+            fichaAnamneseNutricional.habitosdevida.estresse.causasprincipais +
+            "<br><br>"
+        );
+
+        document.write(
+          "Atividade física - Tipo: " +
+            fichaAnamneseNutricional.habitosdevida.atividadefisica
+              .tipodeexercicio +
+            "<br>"
+        );
+
+        document.write(
+          "Atividade física - Frequência semanal: " +
+            fichaAnamneseNutricional.habitosdevida.atividadefisica
+              .frequenciasemanal +
+            "<br>"
+        );
+
+        document.write(
+          "Atividade física - Duração (min): " +
+            fichaAnamneseNutricional.habitosdevida.atividadefisica.duracao +
+            "<br>"
+        );
+
+        document.write(
+          "Atividade física - Intensidade: " +
+            fichaAnamneseNutricional.habitosdevida.atividadefisica.intensidade +
+            "<br><br>"
+        );
+
+        document.write(
+          "Hábito intestinal - Frequência evacuatória: " +
+            fichaAnamneseNutricional.habitosdevida.habitointestinal
+              .frequenciaevacuatoria +
+            "<br>"
+        );
+
+        document.write(
+          "Hábito intestinal - Consistência das fezes (Escala Bristol): " +
+            fichaAnamneseNutricional.habitosdevida.habitointestinal
+              .consistenciadasfezes +
+            "<br>"
+        );
+
+        document.write(
+          "Hábito intestinal - Sintomas associados: " +
+            fichaAnamneseNutricional.habitosdevida.habitointestinal
+              .sintomasassociados +
+            "<br><br>"
+        );
+
+        document.write(
+          "Consumo de água (ml/dia): " +
+            fichaAnamneseNutricional.habitosdevida.consumodeagua.quantidade +
+            "<br><br>"
+        );
+
+        document.write(
+          "Consumo de álcool - Frequência: " +
+            fichaAnamneseNutricional.habitosdevida.consumodealcool.frequencia +
+            "<br>"
+        );
+
+        document.write(
+          "Consumo de álcool - Tipo: " +
+            fichaAnamneseNutricional.habitosdevida.consumodealcool.tipo +
+            "<br>"
+        );
+
+        document.write(
+          "Consumo de álcool - Quantidade: " +
+            fichaAnamneseNutricional.habitosdevida.consumodealcool.quantidade +
+            "<br><br>"
+        );
+
+        document.write(
+          "Tabagismo - Fuma atualmente: " +
+            fichaAnamneseNutricional.habitosdevida.tabagismo.fumaatualmente +
+            "<br>"
+        );
+
+        document.write(
+          "Tabagismo - Já fumou antes: " +
+            fichaAnamneseNutricional.habitosdevida.tabagismo
+              .fumouanteriormente +
+            "<br>"
+        );
+
+        document.write(
+          "Tabagismo - Tempo de abstinência: " +
+            fichaAnamneseNutricional.habitosdevida.tabagismo
+              .tempodeabstinencia +
+            "<br>"
+        );
+
+        document.write("<h2>Avaliação Alimentar</h2>");
+
+        document.write(
+          "Alimentos preferidos: " +
+            fichaAnamneseNutricional.avaliacaoalimentar.preferenciasaversoes
+              .alimentospreferidos +
+            "<br>"
+        );
+
+        document.write(
+          "Alimentos que não gosta: " +
+            fichaAnamneseNutricional.avaliacaoalimentar.preferenciasaversoes
+              .alimentosquenaogosta +
+            "<br>"
+        );
+
+        document.write(
+          "Alimentos que causam desconforto: " +
+            fichaAnamneseNutricional.avaliacaoalimentar.preferenciasaversoes
+              .alimentosquedesconforto +
+            "<br><br>"
+        );
+
+        document.write(
+          "Intolerâncias/Alergias relatadas: " +
+            fichaAnamneseNutricional.avaliacaoalimentar.intoleranciasalergias
+              .relatadas +
+            "<br>"
+        );
+
+        document.write(
+          "Intolerâncias/Alergias confirmadas: " +
+            fichaAnamneseNutricional.avaliacaoalimentar.intoleranciasalergias
+              .confirmadas +
+            "<br><br>"
+        );
+
+        document.write(
+          "Café da manhã: " +
+            fichaAnamneseNutricional.avaliacaoalimentar.rotinadalimentar
+              .cafedamanha.alimentos +
+            " (" +
+            fichaAnamneseNutricional.avaliacaoalimentar.rotinadalimentar
+              .cafedamanha.horario +
+            ")<br>"
+        );
+
+        document.write(
+          "Almoço: " +
+            fichaAnamneseNutricional.avaliacaoalimentar.rotinadalimentar.almoco
+              .pratoprincipal +
+            "<br>"
+        );
+
+        document.write(
+          "Lanche da tarde: " +
+            fichaAnamneseNutricional.avaliacaoalimentar.rotinadalimentar
+              .lanchedatarde +
+            "<br>"
+        );
+
+        document.write(
+          "Jantar: " +
+            fichaAnamneseNutricional.avaliacaoalimentar.rotinadalimentar
+              .jantar +
+            "<br>"
+        );
+
+        document.write(
+          "Ceia: " +
+            fichaAnamneseNutricional.avaliacaoalimentar.rotinadalimentar.ceia +
+            "<br>"
+        );
+
+        document.write(
+          "Petiscos: " +
+            fichaAnamneseNutricional.avaliacaoalimentar.rotinadalimentar
+              .petiscos +
+            "<br>"
+        );
+
+        document.write(
+          "Doces: " +
+            fichaAnamneseNutricional.avaliacaoalimentar.rotinadalimentar.doces +
+            "<br>"
+        );
+
+        document.write(
+          "Ultraprocessados: " +
+            fichaAnamneseNutricional.avaliacaoalimentar.rotinadalimentar
+              .ultraprocessados +
+            "<br>"
+        );
+
+        document.write(
+          "Refeições fora de casa: " +
+            fichaAnamneseNutricional.avaliacaoalimentar.rotinadalimentar
+              .refeicoesforadecasa +
+            "<br><br>"
+        );
+
+        document.write(
+          "Métodos de preparo: " +
+            fichaAnamneseNutricional.avaliacaoalimentar.metodosdepreparo.ponto +
+            "<br>"
+        );
+
+        document.write(
+          "Uso de óleos/gorduras: " +
+            fichaAnamneseNutricional.avaliacaoalimentar.metodosdepreparo.oleos +
+            "<br><br>"
+        );
+
+        document.write(
+          "Consumo de frutas: " +
+            fichaAnamneseNutricional.avaliacaoalimentar.frequenciaconsumo
+              .frutas +
+            "<br>"
+        );
+
+        document.write(
+          "Verduras e legumes: " +
+            fichaAnamneseNutricional.avaliacaoalimentar.frequenciaconsumo
+              .verduras +
+            "<br>"
+        );
+
+        document.write(
+          "Cereais integrais: " +
+            fichaAnamneseNutricional.avaliacaoalimentar.frequenciaconsumo
+              .cereais +
+            "<br>"
+        );
+
+        document.write(
+          "Leguminosas: " +
+            fichaAnamneseNutricional.avaliacaoalimentar.frequenciaconsumo
+              .leguminosas +
+            "<br>"
+        );
+
+        document.write(
+          "Carnes/ovos/peixes: " +
+            fichaAnamneseNutricional.avaliacaoalimentar.frequenciaconsumo
+              .carnesovospeixes +
+            "<br>"
+        );
+
+        document.write(
+          "Laticínios: " +
+            fichaAnamneseNutricional.avaliacaoalimentar.frequenciaconsumo
+              .laticinios +
+            "<br>"
+        );
+
+        document.write(
+          "Doces: " +
+            fichaAnamneseNutricional.avaliacaoalimentar.frequenciaconsumo
+              .doces +
+            "<br>"
+        );
+
+        document.write(
+          "Refrigerantes: " +
+            fichaAnamneseNutricional.avaliacaoalimentar.frequenciaconsumo
+              .refrigerantes +
+            "<br>"
+        );
+
+        document.write(
+          "Fast food: " +
+            fichaAnamneseNutricional.avaliacaoalimentar.frequenciaconsumo
+              .fastfood +
+            "<br>"
+        );
+
+        document.write("<h2>Avaliação Antropométrica</h2>");
+
+        document.write(
+          "Peso atual: " +
+            fichaAnamneseNutricional.avaliacaoantropometrica.pesoatual +
+            " kg<br>"
+        );
+
+        document.write(
+          "Altura: " +
+            fichaAnamneseNutricional.avaliacaoantropometrica.altura +
+            " cm<br>"
+        );
+
+        document.write(
+          "IMC: " +
+            fichaAnamneseNutricional.avaliacaoantropometrica.imc +
+            "<br>"
+        );
+
+        document.write(
+          "Peso habitual: " +
+            fichaAnamneseNutricional.avaliacaoantropometrica.pesohabitual +
+            " kg<br>"
+        );
+
+        document.write(
+          "Peso desejado: " +
+            fichaAnamneseNutricional.avaliacaoantropometrica.pesodesejado +
+            " kg<br>"
+        );
+
+        document.write(
+          "Circunferência abdominal: " +
+            fichaAnamneseNutricional.avaliacaoantropometrica
+              .circunferenciaabdominal +
+            " cm<br>"
+        );
+
+        document.write(
+          "Circunferência quadril: " +
+            fichaAnamneseNutricional.avaliacaoantropometrica
+              .circunferenciaquadril +
+            " cm<br>"
+        );
+
+        document.write(
+          "Circunferência braço: " +
+            fichaAnamneseNutricional.avaliacaoantropometrica
+              .circunferenciabraco +
+            " cm<br>"
+        );
+
+        document.write(
+          "Dobras cutâneas: " +
+            fichaAnamneseNutricional.avaliacaoantropometrica.dobras +
+            "<br>"
+        );
+
+        document.write(
+          "Percentual de gordura: " +
+            fichaAnamneseNutricional.avaliacaoantropometrica.percentualgordura +
+            "%<br>"
+        );
+
+        document.write(
+          "Massa magra: " +
+            fichaAnamneseNutricional.avaliacaoantropometrica.massamagra +
+            "%<br>"
+        );
+
+        document.write("<h2>Avaliação Clínica e Bioquímica</h2>");
+
+        document.write(
+          "Pressão arterial: " +
+            fichaAnamneseNutricional.avaliacaoclinicabiouimica.pressaoarterial +
+            "<br>"
+        );
+
+        document.write(
+          "Colesterol: " +
+            fichaAnamneseNutricional.avaliacaoclinicabiouimica.examesrecentes
+              .colesterol +
+            "<br>"
+        );
+
+        document.write(
+          "Glicemia: " +
+            fichaAnamneseNutricional.avaliacaoclinicabiouimica.examesrecentes
+              .glicemia +
+            "<br>"
+        );
+
+        document.write(
+          "Triglicerídeos: " +
+            fichaAnamneseNutricional.avaliacaoclinicabiouimica.examesrecentes
+              .triglicerideos +
+            "<br>"
+        );
+
+        document.write(
+          "Hemograma: " +
+            fichaAnamneseNutricional.avaliacaoclinicabiouimica.examesrecentes
+              .hemograma +
+            "<br>"
+        );
+
+        document.write(
+          "TGO/TGP: " +
+            fichaAnamneseNutricional.avaliacaoclinicabiouimica.examesrecentes
+              .tgo_tgp +
+            "<br>"
+        );
+
+        document.write(
+          "Creatinina: " +
+            fichaAnamneseNutricional.avaliacaoclinicabiouimica.examesrecentes
+              .creatinina +
+            "<br>"
+        );
+
+        document.write(
+          "Ureia: " +
+            fichaAnamneseNutricional.avaliacaoclinicabiouimica.examesrecentes
+              .ureia +
+            "<br>"
+        );
+
+        document.write(
+          "Vitaminas: " +
+            fichaAnamneseNutricional.avaliacaoclinicabiouimica.examesrecentes
+              .vitaminas +
+            "<br>"
+        );
+
+        document.write(
+          "Minerais: " +
+            fichaAnamneseNutricional.avaliacaoclinicabiouimica.examesrecentes
+              .minerais +
+            "<br>"
+        );
+
+        document.write(
+          "Hormônios: " +
+            fichaAnamneseNutricional.avaliacaoclinicabiouimica.examesrecentes
+              .hormonios +
+            "<br>"
+        );
+
+        document.write("<h2>Expectativas e Objetivos</h2>");
+
+        document.write(
+          "Estéticos: " +
+            fichaAnamneseNutricional.expectativasobjetivos.esteticos +
+            "<br>"
+        );
+
+        document.write(
+          "Clínicos: " +
+            fichaAnamneseNutricional.expectativasobjetivos.clinicos +
+            "<br>"
+        );
+
+        document.write(
+          "Qualidade de vida: " +
+            fichaAnamneseNutricional.expectativasobjetivos.qualidadevida +
+            "<br>"
+        );
+
+        document.write(
+          "Esportivos: " +
+            fichaAnamneseNutricional.expectativasobjetivos.esportivos +
+            "<br>"
+        );
+      </script>
+    </div>
+
+    <div class="Recomendações">
+      <script>
+        // ---------------------------------------------------------------------------------------------------------------------
+
+        // INÍCIO DA SEÇÃO DE RECOMENDAÇÕES (Corrigida para usar os dados preenchidos no início)
+
+        // ---------------------------------------------------------------------------------------------------------------------
+
+        document.write("<h1>Recomendações e Análises Automáticas</h1>");
+
+        document.write("<h3>(Switch))</h3>");
+
+        // 1 - Nível de estresse (Usando o valor de 'nivel' preenchido no início)
+
+        const nivelEstresse =
+          fichaAnamneseNutricional.habitosdevida.estresse.nivel;
+
+      
+
+        switch (nivelEstresse) {
+          case "baixo":
+            document.write("<p>Nível de estresse: Baixo</strong></p>");
+
+            document.write(
+              "<ul><li>Mantenha hábitos saudáveis</li><li>Pratique exercícios regularmente</li></ul>"
+            );
+
+            break;
+
+          case "médio":
+            document.write("<p>Nível de estresse: Médio</strong></p>");
+
+            document.write(
+              "<ul><li>Faça pequenas pausas durante o dia</li><li>Pratique respiração profunda</li><li>Organize melhor suas tarefas</li></ul>"
+            );
+
+            break;
+
+          case "alto":
+            document.write("<p>Nível de estresse: Alto</strong></p>");
+
+            document.write(
+              "<ul><li>Procure descansar mais</li><li>Reduza a carga de exercícios</li><li>Se necessário, busque apoio profissional</li></ul>"
+            );
+
+            break;
+
+          default:
+            document.write("<p>Nível não reconhecido</strong></p>");
+        }
+
+        // 2 - Tipo de exercício (Usando o valor de 'tipodeexercicio' preenchido no início)
+
+        const tipoExercicio =
+          fichaAnamneseNutricional.habitosdevida.atividadefisica
+            .tipodeexercicio;
+
+       
+
+        switch (tipoExercicio) {
+          case "musculação":
+            document.write("<p>Você pratica musculação!</strong></p>");
+
+            document.write(
+              "<ul><li>Mantenha a carga progressiva</li><li>Descanse bem entre os treinos</li><li>Alimente-se com proteínas suficientes</li></ul>"
+            );
+
+            break;
+
+          case "corrida":
+            document.write("<p>Você pratica corrida!</strong></p>");
+
+            document.write(
+              "<ul><li>Faça alongamentos antes e depois</li><li>Use tênis adequado</li><li>Mantenha hidratação</li></ul>"
+            );
+
+            break;
+
+          case "yoga":
+            document.write("<p>Você pratica yoga!</strong></p>");
+
+            document.write(
+              "<ul><li>Mantenha regularidade nos exercícios</li><li>Foque na respiração</li><li>Combine com caminhadas leves</li></ul>"
+            );
+
+            break;
+
+          case "nenhuma":
+            document.write(
+              "<p>Você não pratica nenhuma atividade física</strong></p>"
+            );
+
+            document.write(
+              "<ul><li>Inclua caminhadas leves ou subir escadas</li><li>Faça alongamentos diariamente</li><li>Tente criar uma rotina de exercícios leves</li></ul>"
+            );
+
+            break;
+
+          default:
+            document.write("<p>Exercício não reconhecido</strong></p>");
+        }
+
+        // 3 - Método de preparo (Usando o valor de 'ponto' preenchido no início)
+
+        const metodoPreparo =
+          fichaAnamneseNutricional.avaliacaoalimentar.metodosdepreparo.ponto;
+
+       
+
+        switch (metodoPreparo) {
+          case "frito":
+            document.write(
+              "<p>Você prefere alimentos fritos!</strong> Dica: consuma com moderação.</p>"
+            );
+
+            break;
+
+          case "assado":
+            document.write(
+              "<p>Você prefere alimentos assados!</strong> Dica: ótimo para manter o sabor sem exagerar na gordura.</p>"
+            );
+
+            break;
+
+          case "grelhado":
+            document.write(
+              "<p>Você prefere alimentos grelhados!</strong> Dica: excelente escolha para manter proteínas saudáveis e menos gordura.</p>"
+            );
+
+            break;
+
+          default:
+            document.write(
+              "<p>Método de preparo não reconhecido</strong></p>"
+            );
+        }
+
+        // 4 - Qualidade do sono (Usando o valor de 'qualidadedosono' preenchido no início)
+
+        const qualidadeSono =
+          fichaAnamneseNutricional.habitosdevida.sono.qualidadedosono;
+
+      
+
+        switch (qualidadeSono) {
+          case "leve":
+            document.write(
+              "<p>Sono leve.</strong> Dica: melhore o ambiente, evite telas antes de dormir e mantenha horário regular.</p>"
+            );
+
+            break;
+
+          case "regular":
+            document.write(
+              "<p>Sono regular.</strong> Dica: mantenha hábitos saudáveis, pratique exercícios leves e evite cafeína à noite.</p>"
+            );
+
+            break;
+
+          case "bom":
+            document.write(
+              "<p>Boa qualidade de sono.</strong> Parabéns! Continue mantendo hábitos saudáveis.</p>"
+            );
+
+            break;
+
+          default:
+            document.write(
+              "<p>Qualidade do sono não reconhecida</strong></p>"
+            );
+        }
+
+        // 5 - Consistência das fezes (Usando o valor de 'consistenciadasfezes' preenchido no início)
+
+        const tipoFezes =
+          fichaAnamneseNutricional.habitosdevida.habitointestinal
+            .consistenciadasfezes;
+
+        document.write(
+          
+        );
+
+        switch (tipoFezes) {
+          case 1:
+            document.write(
+              "<p>Tipo 1.</strong> Fezes duras, separadas em pedaços. Indica constipação. Recomendação: Aumentar consumo de água e fibras.</strong></p>"
+            );
+
+            break;
+
+          case 2:
+            document.write(
+              "<p>Tipo 2.</strong> Fezes em formato de salsicha, mas grumosas. Leve constipação. Recomendação: Aumentar consumo de água e fibras.</strong></p>"
+            );
+
+            break;
+
+          case 3:
+            document.write(
+              "<p>Tipo 3.</strong> Fezes em formato de salsicha com rachaduras. Normal.</p>"
+            );
+
+            break;
+
+          case 4:
+            document.write(
+              "<p>Tipo 4.</strong> Fezes lisas e macias. Ideal. Recomendação: Manter a ingestão de água e fibras.</strong></p>"
+            );
+
+            break;
+
+          case 5:
+            document.write(
+              "<p>Tipo 5.</strong> Pedaços macios com bordas definidas. Normal, mas tende a diarreia leve. Recomendação: Observar a alimentação.</strong></p>"
+            );
+
+            break;
+
+          case 6:
+            document.write(
+              "<p>Tipo 6.</strong> Fezes pastosas. Indica diarreia moderada. Recomendação: Buscar orientação médica.</strong></p>"
+            );
+
+            break;
+
+          case 7:
+            document.write(
+              "<p>Tipo 7.</strong> Fezes aquosas. Diarreia grave. Recomendação: Buscar orientação médica urgente.</strong></p>"
+            );
+
+            break;
+
+          default:
+            document.write(
+              "<p>Tipo não reconhecido ou fora da escala (1-7).</strong></p>"
+            );
+        }
+
+        // 6 - IMC (Usando o valor de 'imc' já calculado no início)
+
+        const imc = Number.parseFloat(
+          fichaAnamneseNutricional.avaliacaoantropometrica.imc
+        );
+
+    
+
+        document.write(
+          "<p>Seu IMC é: " + imc.toFixed(2) + "</strong></p>"
+        );
+
+        switch (true) {
+          case imc < 18.5:
+            document.write("<h4>Classificação: Baixo peso</h4>");
+
+            break;
+
+          case imc >= 18.5 && imc < 25:
+            document.write("<h4>Classificação: Peso Normal</h4>");
+
+            break;
+
+          case imc >= 25 && imc < 30:
+            document.write("<h4>Classificação: Sobrepeso</h4>");
+
+            break;
+
+          case imc >= 30:
+            document.write("<h4>Classificação: Obesidade</h4>");
+
+            break;
+
+          default:
+            document.write("<h4>Erro no cálculo do IMC</h4>");
+        }
+
+        // 7 - Suplementos (Usando o valor de 'tipo' preenchido no início)
+
+        const tipoSuplemento =
+          fichaAnamneseNutricional.historicodesaude.usodesuplementos.tipo;
+
+
+        switch (tipoSuplemento) {
+          case "whey":
+            document.write(
+              "<h4>Whey Protein</h4><p>Indicado para ganho de massa muscular ou suplementação proteica.</p>"
+            );
+
+            break;
+
+          case "creatina":
+            document.write(
+              "<h4>Creatina</h4><p>Ajuda na força, desempenho e volume muscular.</p>"
+            );
+
+            break;
+
+          case "vitamina c":
+            document.write(
+              "<h4>Vitamina C</h4><p>Importante para imunidade e antioxidante.</p>"
+            );
+
+            break;
+
+          default:
+            document.write("<h4>Suplemento não listado/reconhecido</h4>");
+        }
+
+        // 8 - Refeições fora de casa (Usando o valor de 'refeicoesforadecasa' preenchido no início)
+
+        const refeicaoFora =
+          fichaAnamneseNutricional.avaliacaoalimentar.rotinadalimentar
+            .refeicoesforadecasa;
+
+
+        switch (refeicaoFora) {
+          case "lanche":
+            document.write(
+              "<h4>Lanche</h4><p>Dica: prefira opções com proteínas e fibras, como frutas e iogurte.</p>"
+            );
+
+            break;
+
+          case "self-service":
+            document.write(
+              "<h4>Self-service</h4><p>Dica: equilibre o prato com metade de vegetais e a outra metade com proteínas e carboidratos complexos.</p>"
+            );
+
+            break;
+
+          case "fast food":
+            document.write(
+              "<h4>Fast Food</h4><p>Dica: consuma com moderação (máximo 1-2x por mês) e, se possível, escolha opções menores.</p>"
+            );
+
+            break;
+
+          default:
+            document.write("<h4>Tipo de refeição não reconhecido</h4>");
+        }
+
+        // 9 - Frequência semanal de exercícios
+
+        const freqSemanal =
+          fichaAnamneseNutricional.habitosdevida.atividadefisica
+            .frequenciasemanal;
+
+        
+
+        switch (true) {
+          case freqSemanal === 0:
+            document.write(
+              "<h4>Sedentário</h4><p>Recomendação:</strong> Inicie com atividades leves 3x por semana.</p>"
+            );
+
+            break;
+
+          case freqSemanal >= 1 && freqSemanal <= 2:
+            document.write(
+              "<h4>Exercício leve</h4><p>Recomendação:</strong> Aumente a frequência para 3 vezes por semana para melhor benefício.</p>"
+            );
+
+            break;
+
+          case freqSemanal >= 3 && freqSemanal <= 5:
+            document.write(
+              "<h4>Exercício moderado</h4><p>Excelente frequência! Mantenha a rotina e a intensidade.</p>"
+            );
+
+            break;
+
+          case freqSemanal >= 6 && freqSemanal <= 7:
+            document.write(
+              "<h4>Exercício intenso/diário</h4><p>Muito bom! Garanta uma boa recuperação e alimentação adequada.</p>"
+            );
+
+            break;
+
+          default:
+            document.write("<h4>Valor inválido</h4>");
+        }
+
+        const estadoCivil = fichaAnamneseNutricional.dadospessoais.estadocivil;
+
+
+        switch (estadoCivil) {
+          case "solteiro":
+            document.write(
+              "<h4>Solteiro</h4><p>Dica: Planeje suas refeições com antecedência para evitar opções rápidas e pouco nutritivas.</p>"
+            );
+
+            break;
+
+          case "casado":
+            document.write(
+              "<h4>Casado</h4><p>Dica: Cozinhar em casal pode ser saudável e motivador. Incentivem-se mutuamente.</p>"
+            );
+
+            break;
+
+          case "divorciado":
+            document.write(
+              "<h4>Divorciado</h4><p>Dica: Mantenha rotina alimentar equilibrada, priorizando o autocuidado.</p>"
+            );
+
+            break;
+
+          case "viúvo":
+            document.write(
+              "<h4>Viúvo</h4><p>Dica: Cuide da sua alimentação mesmo sozinho. Tente socializar em momentos de refeição.</p>"
+            );
+
+            break;
+
+          default:
+            document.write("<h4>Estado civil não reconhecido</h4>");
+        }
+
+        // ---------------------------------------------------------------------------------------------------------------------
+
+        // INÍCIO DA SEÇÃO DE IF/ELSE
+
+        // ---------------------------------------------------------------------------------------------------------------------
+
+        document.write("<h3>(If/Else)</h3>");
+
+        // 1 - Classificação IMC
+
+        const imcValor = Number.parseFloat(
+          fichaAnamneseNutricional.avaliacaoantropometrica.imc
+        );
+
+        if (imcValor > 25) {
+          document.write("IMC:</strong> Acima do peso<br>");
+        } else {
+          document.write("IMC:</strong> Peso normal ou abaixo<br>");
+        }
+
+        // 2 - Objetivo (Peso)
+
+        const pesoDesejado =
+          fichaAnamneseNutricional.avaliacaoantropometrica.pesodesejado;
+
+        const pesoAtual =
+          fichaAnamneseNutricional.avaliacaoantropometrica.pesoatual;
+
+        if (pesoDesejado < pesoAtual) {
+          document.write("Objetivo:</strong> Emagrecer<br>");
+        } else if (pesoDesejado > pesoAtual) {
+          document.write("Objetivo:</strong> Ganhar massa<br>");
+        } else {
+          document.write("Objetivo:</strong> Manter peso<br>");
+        }
+
+        // 3 - Horas de sono
+
+        const horasSono =
+          fichaAnamneseNutricional.habitosdevida.sono.quantidadedehoras;
+
+        if (horasSono < 7) {
+          document.write(
+            "Sono:</strong> Insuficiente (Menos de 7h/noite)<br>"
+          );
+        } else {
+          document.write(
+            "Sono:</strong> Suficiente (7h ou mais/noite)<br>"
+          );
+        }
+
+        // 4 - Risco Cardiovascular (Circunferência Abdominal)
+
+        const sexoPessoa = fichaAnamneseNutricional.dadospessoais.sexo;
+
+        const ca =
+          fichaAnamneseNutricional.avaliacaoantropometrica
+            .circunferenciaabdominal;
+
+        if (sexoPessoa === "feminino" && ca > 88) {
+          document.write(
+            "Circunferência Abdominal:</strong> Risco cardiovascular aumentado (Feminino: >88cm)<br>"
+          );
+        } else if (sexoPessoa === "masculino" && ca > 102) {
+          document.write(
+            "Circunferência Abdominal:</strong> Risco cardiovascular aumentado (Masculino: >102cm)<br>"
+          );
+        } else {
+          document.write(
+            "Circunferência Abdominal:</strong> Dentro do limite saudável<br>"
+          );
+        }
+
+        // 5 - Consumo de Água
+
+        const consumoAgua =
+          fichaAnamneseNutricional.habitosdevida.consumodeagua.quantidade;
+
+        if (consumoAgua < 2000) {
+          document.write(
+            "Hidratação:</strong> Consumo de água abaixo do ideal (Menos de 2000 ml por dia)<br>"
+          );
+        } else {
+          document.write(
+            "Hidratação:</strong> Consumo de água adequado (2000 ml ou mais por dia)<br>"
+          );
+        }
+
+        // 6 - Pressão Arterial
+
+        const sistolica =
+          fichaAnamneseNutricional.avaliacaoclinicabiouimica.examesrecentes
+            .sistolica;
+
+        const diastolica =
+          fichaAnamneseNutricional.avaliacaoclinicabiouimica.examesrecentes
+            .diastolica;
+
+        if (sistolica > 140 || diastolica > 90) {
+          document.write(
+            "Pressão Arterial:</strong> Possível Hipertensão (PA > 140/90 mmHg)<br>"
+          );
+        } else {
+          document.write(
+            "Pressão Arterial:</strong> Pressão normal (PA <= 140/90 mmHg)<br>"
+          );
+        }
+
+        // 7 - Frequência Intestinal
+
+        const freqEvacuatoria =
+          fichaAnamneseNutricional.habitosdevida.habitointestinal
+            .frequenciaevacuatoria;
+
+        if (freqEvacuatoria < 3) {
+          document.write(
+            "Hábito Intestinal:</strong> Frequência evacuatória baixa (Potencial para constipação).<br>"
+          );
+        } else if (freqEvacuatoria > 21) {
+          document.write(
+            "Hábito Intestinal:</strong> Frequência evacuatória alta (Potencial para diarreia).<br>"
+          );
+        } else {
+          document.write(
+            "Hábito Intestinal:</strong> Frequência dentro do limite saudável (3 a 21 vezes/semana).<br>"
+          );
+        }
+
+        //8
+
+        if (
+          fichaAnamneseNutricional.avaliacaoantropometrica.pesoatual >
+          fichaAnamneseNutricional.avaliacaoantropometrica.pesohabitual
+        ) {
+          document.write("Risco de ganho de peso recente " + "<br>");
+        } else {
+          document.write("Peso equilibrado " + "<br>");
+        }
+
+        //9
+
+        fichaAnamneseNutricional.avaliacaoalimentar.rotinadalimentar.almoco.frequenciaconsumo =
+          {
+            doces: Number.parseInt(
+              window.prompt("Quantidade de doces consumidos na semana")
+            ),
+            frutas: Number.parseInt(
+              window.prompt("Quantidade de frutas consumidas na semana")
+            ),
+          };
+
+        // Comparação correta entre doces e frutas
+        if (
+          fichaAnamneseNutricional.avaliacaoalimentar.rotinadalimentar.almoco
+            .frequenciaconsumo.doces >
+          fichaAnamneseNutricional.avaliacaoalimentar.rotinadalimentar.almoco
+            .frequenciaconsumo.frutas
+        ) {
+          document.write(
+            "O consumo de doces tem sido maior que o de frutas " + "<br>"
+          );
+        } else {
+          document.write(
+            "Parabéns, você comeu mais frutas do que doces essa semana " +
+              "<br>"
+          );
+        }
+
+        // 2) Triglicerídeos
+        fichaAnamneseNutricional.avaliacaoclinicabiouimica.examesrecentes.triglicerideos =
+          Number.parseInt(window.prompt("Triglicerídeos"));
+
+        if (
+          fichaAnamneseNutricional.avaliacaoclinicabiouimica.examesrecentes
+            .triglicerideos > 150
+        ) {
+          document.write("Nível de triglicerídeos elevado" + "<br>");
+        } else {
+          document.write("Nível de triglicerídeos dentro do normal " + "<br>");
+        }
+
+        // 3) Consumo de água
+        fichaAnamneseNutricional.habitosdevida.consumodeagua = {
+          peso: Number(window.prompt("Insira seu peso em Kg")),
+          mlBebidos: 0,
+        };
+
+        
+
+
+
+document.write("<h3>(Do&While)</h3>");
+        let mlTotal =
+          fichaAnamneseNutricional.habitosdevida.consumodeagua.peso * 35;
+
+        do {
+          document.write(
+            "Você pesa: " +
+              fichaAnamneseNutricional.habitosdevida.consumodeagua.peso +
+              " Kg. " +
+              "É recomendado que beba: " +
+              mlTotal +
+              " ml. " +
+              "Você já bebeu: " +
+              fichaAnamneseNutricional.habitosdevida.consumodeagua.mlBebidos +
+              " ml.<br>"
+          );
+
+          fichaAnamneseNutricional.habitosdevida.consumodeagua.mlBebidos += 200;
+        } while (
+          fichaAnamneseNutricional.habitosdevida.consumodeagua.mlBebidos <=
+          mlTotal
+        );
+
+        document.write(
+          "Você atingiu a meta de " + mlTotal + " ml de água.<br><br><br>"
+        );
+
+        // 4) Sono
+        fichaAnamneseNutricional.habitosdevida.sono = {
+          quantidadedehoras: Number(window.prompt("Insira suas horas de sono")),
+          recomendado: 8,
+        };
+
+        do {
+          let faltam =
+            fichaAnamneseNutricional.habitosdevida.sono.recomendado -
+            fichaAnamneseNutricional.habitosdevida.sono.quantidadedehoras;
+
+          document.write(
+            "Você dorme " +
+              fichaAnamneseNutricional.habitosdevida.sono.quantidadedehoras +
+              " horas por noite. " +
+              "Durma mais " +
+              faltam +
+              " horas para chegar nas recomendadas 8 horas.<br>"
+          );
+
+          fichaAnamneseNutricional.habitosdevida.sono.quantidadedehoras++;
+        } while (
+          fichaAnamneseNutricional.habitosdevida.sono.quantidadedehoras <
+          fichaAnamneseNutricional.habitosdevida.sono.recomendado
+        );
+
+        document.write(
+          "Você atingiu as " +
+            fichaAnamneseNutricional.habitosdevida.sono.recomendado +
+            " horas recomendadas de sono.<br><br><br>"
+        );
+
+        // 5) Circunferência abdominal
+        fichaAnamneseNutricional.avaliacaoantropometrica.circunferenciaabdominal =
+          {
+            sexo: window.prompt("Insira seu sexo (Masculino/Feminino)"),
+            valor: Number(
+              window.prompt("Insira o valor de sua circunferência abdominal")
+            ),
+          };
+
+        let limite =
+          fichaAnamneseNutricional.avaliacaoantropometrica.circunferenciaabdominal.sexo.toLowerCase() ===
+          "masculino"
+            ? 90
+            : 80;
+
+        do {
+          document.write(
+            "Diminuindo sua circunferência em 1cm... " +
+              "Agora está: " +
+              fichaAnamneseNutricional.avaliacaoantropometrica
+                .circunferenciaabdominal.valor +
+              " cm<br>"
+          );
+          fichaAnamneseNutricional.avaliacaoantropometrica
+            .circunferenciaabdominal.valor--;
+        } while (
+          fichaAnamneseNutricional.avaliacaoantropometrica
+            .circunferenciaabdominal.valor >= limite
+        );
+
+        document.write(
+          "Sua circunferência atingiu o valor saudável de " +
+            limite +
+            " cm.<br><br><br>"
+        );
+
+        // 04
+        fichaAnamneseNutricional.avaliacaoclinicabiouimica.triglicerideos = {
+          valor: Number(window.prompt("Insira seu triglicerídeos (mg/dL)")),
+        };
+
+        do {
+          document.write(
+            "Reduzindo os seus triglicerídeos em 5 pontos. Agora está com: " +
+              fichaAnamneseNutricional.avaliacaoclinicabiouimica.triglicerideos
+                .valor +
+              " mg/dL<br>"
+          );
+          fichaAnamneseNutricional.avaliacaoclinicabiouimica.triglicerideos.valor -= 5;
+        } while (
+          fichaAnamneseNutricional.avaliacaoclinicabiouimica.triglicerideos
+            .valor > 150
+        );
+
+        document.write(
+          "Seus triglicerídeos estão em nível saudável (≤ 150).<br><br><br>"
+        );
+
+        // 05
+        fichaAnamneseNutricional.avaliacaoalimentar.frequenciaconsumo.frutas = {
+          porcoes: Number(
+            window.prompt("Insira quantas porções você consome por dia")
+          ),
+          recomendada: 3,
+        };
+
+        do {
+          let restantes =
+            fichaAnamneseNutricional.avaliacaoalimentar.frequenciaconsumo.frutas
+              .recomendada -
+            fichaAnamneseNutricional.avaliacaoalimentar.frequenciaconsumo.frutas
+              .porcoes;
+          document.write(
+            "Você consome: " +
+              fichaAnamneseNutricional.avaliacaoalimentar.frequenciaconsumo
+                .frutas.porcoes +
+              " porções/dia. " +
+              "Faltam " +
+              restantes +
+              " para atingir as " +
+              fichaAnamneseNutricional.avaliacaoalimentar.frequenciaconsumo
+                .frutas.recomendada +
+              " recomendadas.<br>"
+          );
+          fichaAnamneseNutricional.avaliacaoalimentar.frequenciaconsumo.frutas
+            .porcoes++;
+        } while (
+          fichaAnamneseNutricional.avaliacaoalimentar.frequenciaconsumo.frutas
+            .porcoes <
+          fichaAnamneseNutricional.avaliacaoalimentar.frequenciaconsumo.frutas
+            .recomendada
+        );
+
+        document.write(
+          "Você atingiu a recomendação de " +
+            fichaAnamneseNutricional.avaliacaoalimentar.frequenciaconsumo.frutas
+              .recomendada +
+            " porções diárias de frutas.<br><br><br>"
+        );
+
+        // 06
+        fichaAnamneseNutricional.habitosdevida.atividadefisica = {
+          duracao: Number(
+            window.prompt("Quantos minutos você treina por dia?")
+          ),
+          total: 0,
+          meta: 150,
+        };
+
+        do {
+          document.write(
+            "Você já treinou: " +
+              fichaAnamneseNutricional.habitosdevida.atividadefisica.total +
+              " minutos.<br>"
+          );
+          fichaAnamneseNutricional.habitosdevida.atividadefisica.total +=
+            fichaAnamneseNutricional.habitosdevida.atividadefisica.duracao;
+        } while (
+          fichaAnamneseNutricional.habitosdevida.atividadefisica.total <
+          fichaAnamneseNutricional.habitosdevida.atividadefisica.meta
+        );
+
+        document.write(
+          "Você atingiu a recomendação mínima de " +
+            fichaAnamneseNutricional.habitosdevida.atividadefisica.meta +
+            " minutos semanais.<br><br><br>"
+        );
+
+        // 07
+        fichaAnamneseNutricional.avaliacaoantropometrica.pesodesejado = {
+          pesoAtual: Number(window.prompt("Insira seu peso atual em Kg")),
+          pesoDesejado: Number(window.prompt("Insira seu peso desejado em Kg")),
+        };
+
+        while (
+          fichaAnamneseNutricional.avaliacaoantropometrica.pesodesejado
+            .pesoAtual >
+          fichaAnamneseNutricional.avaliacaoantropometrica.pesodesejado
+            .pesoDesejado
+        ) {
+          document.write(
+            "Seu peso atual é: " +
+              fichaAnamneseNutricional.avaliacaoantropometrica.pesodesejado.pesoAtual.toFixed(
+                1
+              ) +
+              " Kg.<br>"
+          );
+          fichaAnamneseNutricional.avaliacaoantropometrica.pesodesejado.pesoAtual -= 0.5;
+        }
+
+        while (
+          fichaAnamneseNutricional.avaliacaoantropometrica.pesodesejado
+            .pesoAtual <
+          fichaAnamneseNutricional.avaliacaoantropometrica.pesodesejado
+            .pesoDesejado
+        ) {
+          document.write(
+            "Seu peso atual é: " +
+              fichaAnamneseNutricional.avaliacaoantropometrica.pesodesejado.pesoAtual.toFixed(
+                1
+              ) +
+              " Kg.<br>"
+          );
+          fichaAnamneseNutricional.avaliacaoantropometrica.pesodesejado.pesoAtual += 0.5;
+        }
+
+        document.write(
+          "Você atingiu o peso desejado de " +
+            fichaAnamneseNutricional.avaliacaoantropometrica.pesodesejado.pesoDesejado.toFixed(
+              1
+            ) +
+            " Kg.<br><br><br>"
+        );
+
+        // 08
+        fichaAnamneseNutricional.habitosdevida.habitointestinal.frequenciaevacuatoria =
+          {
+            dias: 0,
+            frequencia: Number(
+              window.prompt("Insira quantas vezes você evacua por dia")
+            ),
+            meta: 1,
+          };
+
+        do {
+          fichaAnamneseNutricional.habitosdevida.habitointestinal
+            .frequenciaevacuatoria.dias++;
+          document.write(
+            "Dia " +
+              fichaAnamneseNutricional.habitosdevida.habitointestinal
+                .frequenciaevacuatoria.dias +
+              ": você evacuou " +
+              fichaAnamneseNutricional.habitosdevida.habitointestinal
+                .frequenciaevacuatoria.frequencia +
+              " vez(es). O recomendado é 1 vez ao dia.<br>"
+          );
+        } while (
+          fichaAnamneseNutricional.habitosdevida.habitointestinal
+            .frequenciaevacuatoria.frequencia <
+            fichaAnamneseNutricional.habitosdevida.habitointestinal
+              .frequenciaevacuatoria.meta &&
+          fichaAnamneseNutricional.habitosdevida.habitointestinal
+            .frequenciaevacuatoria.dias < 7
+        );
+
+        document.write(
+          "Meta de evacuar pelo menos " +
+            fichaAnamneseNutricional.habitosdevida.habitointestinal
+              .frequenciaevacuatoria.meta +
+            " vez ao dia verificada.<br><br><br>"
+        );
+
+        // 09
+        fichaAnamneseNutricional.avaliacaoalimentar.frequenciaconsumo.verduras =
+          {
+            porcoes: Number(
+              window.prompt(
+                "Insira quantas porções de verduras/legumes você consome por refeição"
+              )
+            ),
+            meta: 2,
+          };
+
+        do {
+          document.write(
+            "Você está consumindo: " +
+              fichaAnamneseNutricional.avaliacaoalimentar.frequenciaconsumo
+                .verduras.porcoes +
+              " porções por refeição. O recomendado é " +
+              fichaAnamneseNutricional.avaliacaoalimentar.frequenciaconsumo
+                .verduras.meta +
+              " porções.<br>"
+          );
+          fichaAnamneseNutricional.avaliacaoalimentar.frequenciaconsumo.verduras
+            .porcoes++;
+        } while (
+          fichaAnamneseNutricional.avaliacaoalimentar.frequenciaconsumo.verduras
+            .porcoes <=
+          fichaAnamneseNutricional.avaliacaoalimentar.frequenciaconsumo.verduras
+            .meta
+        );
+
+        document.write(
+          "Você atingiu a meta de " +
+            fichaAnamneseNutricional.avaliacaoalimentar.frequenciaconsumo
+              .verduras.meta +
+            " porções de verduras/legumes por refeição.<br><br><br>"
+        );
+
+        // 10
+        fichaAnamneseNutricional.avaliacaoclinicabiouimica.colesterol = {
+          valor: Number(window.prompt("Insira seu colesterol total (mg/dL)")),
+          meta: 200,
+        };
+
+        do {
+          document.write(
+            "Reduzindo o colesterol em 10 pontos. Agora está em: " +
+              fichaAnamneseNutricional.avaliacaoclinicabiouimica.colesterol
+                .valor +
+              " mg/dL.<br>"
+          );
+          fichaAnamneseNutricional.avaliacaoclinicabiouimica.colesterol.valor -= 10;
+        } while (
+          fichaAnamneseNutricional.avaliacaoclinicabiouimica.colesterol.valor >
+          fichaAnamneseNutricional.avaliacaoclinicabiouimica.colesterol.meta
+        );
+
+        document.write(
+          "Seu colesterol total está abaixo de " +
+            fichaAnamneseNutricional.avaliacaoclinicabiouimica.colesterol.meta +
+            " mg/dL.<br><br><br>"
+        );
+
+        console.log(fichaAnamneseNutricional);
+      </script>
+    </div>
+    </div>
+  </body>
+</html>

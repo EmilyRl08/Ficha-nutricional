@@ -1,0 +1,70 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #53736A, #6A8C69);
+    color: #000000;
+    text-align: center;
+}
+
+/* Container centralizado */
+.botao {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    width: 400px;
+    padding: 40px 30px;
+    background-color: rgba(255, 255, 255, 0.85); /* fundo claro semi-transparente */
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Título */
+.botao h1 {
+    font-size: 2rem;
+    color: #2E7D32;
+
+
+     letter-spacing: 1px; 
+}
+
+
+
+
+
+
+
+
+
+/* Botão */
+.btn {
+    text-decoration: none;
+    color:rgb(224, 222, 219);
+    background-color: #C2C0A6;
+    width: 200px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+.btn:hover {
+    background-color: #398f3e;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
